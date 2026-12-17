@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The work parents give up: a caregiver burden model | Khairil Idham Ismail</title>
+<meta name="description" content="An open dynamic life-table model of the productivity (PALY) and health (QALY) burden on parents of children registered with autism in Malaysia, in Excel, Python and R.">
+<meta property="og:title" content="The work parents give up: a caregiver burden model">
+<meta property="og:description" content="Productivity and health lost by parents of autistic children in Malaysia, modelled year by year. Open model files in Excel, Python and R.">
+<meta property="og:image" content="https://drkhairilidham.github.io/paly-autism-caregivers/share-card.jpg">
+<meta property="og:url" content="https://drkhairilidham.github.io/paly-autism-caregivers/">
+<meta name="theme-color" content="#172A3A">
+<link rel="icon" href="https://drkhairilidham.github.io/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8F6; --ink:#172A3A; --jade:#1E6B52; --jade-soft:#E3EEE9;
+  --ochre:#B8862B; --rust:#C8601F; --mist:#DDE3E1; --slate:#56636E; --white:#fff;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:12px}
+
+/* Site header: same as the home page */
+header{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--mist)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{font:600 1rem/1 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--slate);font-weight:400}
+nav.site{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.site::-webkit-scrollbar{display:none}
+nav.site a{font:500 .9375rem/1 var(--sans);color:var(--slate);text-decoration:none;padding:10px 14px;border-radius:999px;white-space:nowrap}
+nav.site a:hover{color:var(--ink);background:var(--mist)}
+nav.site a.on{color:var(--white);background:var(--ink)}
+
+.crumb{font:500 .875rem/1 var(--sans);color:var(--slate);margin:40px 0 0}
+.crumb a{color:var(--slate);text-decoration:none}
+.crumb a:hover{color:var(--jade)}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding:28px 0 56px}
+.kick{font:500 .9375rem/1.4 var(--sans);color:var(--slate);margin-bottom:14px}
+h1{font-size:clamp(2.2rem,4.6vw,3.3rem);font-weight:600;letter-spacing:-.025em;line-height:1.06;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--rust)}
+.lede{font-size:1.1875rem;max-width:56ch}
+.status{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--mist);border-left:4px solid var(--ochre);border-radius:10px;padding:14px 18px;font:400 .9375rem/1.5 var(--sans);color:var(--slate);margin-top:26px;max-width:60ch}
+.status b{color:var(--ink)}
+.intro img{width:100%;height:auto;border-radius:14px;border:1px solid var(--mist);display:block}
+
+section{padding:56px 0;border-top:1px solid var(--mist)}
+section h2{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:600;margin-bottom:14px}
+.sub{color:var(--slate);max-width:64ch;margin-bottom:28px}
+.prose{max-width:68ch}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{background:var(--white);border:1px solid var(--mist);border-radius:12px;padding:20px 22px}
+.steps b{display:block;font:600 1rem/1.3 var(--sans);margin-bottom:6px}
+.steps span{font-size:.975rem;color:var(--slate)}
+.steps i{font-style:normal;display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--jade-soft);color:var(--jade);font:600 .875rem/26px var(--sans);text-align:center;margin-bottom:10px}
+
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.file{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--mist);border-radius:14px;padding:24px}
+.file .tag{font:600 .8125rem/1 var(--sans);color:var(--jade);background:var(--jade-soft);padding:6px 10px;border-radius:6px;align-self:flex-start;margin-bottom:14px}
+.file h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.file p{font-size:.975rem;color:var(--slate)}
+.file code{font:.8125rem/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);border:1px solid var(--mist);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.file .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 .875rem/1 var(--sans);padding:11px 16px;border-radius:8px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn:hover{background:var(--jade);border-color:var(--jade);color:var(--white)}
+
+.check{display:flex;gap:18px;align-items:center;background:var(--ink);color:#E8EEF0;border-radius:14px;padding:22px 26px;margin-top:28px;font:400 1rem/1.5 var(--sans)}
+.check b{color:#fff;font-size:1.6rem;font-weight:600;white-space:nowrap}
+
+.data{list-style:none;margin:0;padding:0;border-top:1px solid var(--mist);max-width:880px}
+.data li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--mist);font-size:1rem}
+.data li b{font:600 .9375rem/1.4 var(--sans)}
+.data li span{color:var(--slate)}
+
+pre{background:var(--ink);color:#E8EEF0;border-radius:12px;padding:18px 22px;overflow-x:auto;font:.875rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0 0 20px}
+pre .c{color:#9FB0BA}
+.run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.run h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.run p{font-size:.95rem;color:var(--slate)}
+
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.more a{display:flex;gap:18px;align-items:center;background:var(--white);border:1px solid var(--mist);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.more a:hover{border-color:var(--jade)}
+.more img{width:140px;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;flex:none}
+.more b{display:block;font:600 1.0625rem/1.3 var(--sans);margin-bottom:4px}
+.more span{font:400 .9rem/1.4 var(--sans);color:var(--slate)}
+
+footer{border-top:1px solid var(--mist);padding:28px 0;font:400 .875rem/1.5 var(--sans);color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:920px){
+  .intro{grid-template-columns:1fr;gap:36px}
+  .steps,.files,.run{grid-template-columns:1fr}
+  .more{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .bar{height:auto;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 20px 8px}
+  nav.site{width:calc(100% + 12px);margin:0 -6px}
+  nav.site a{padding:9px 12px}
+  .data li{grid-template-columns:1fr;gap:4px}
+  .check{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://drkhairilidham.github.io/">Khairil Idham Ismail <span>MD, PhD</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="https://drkhairilidham.github.io/#about">About</a>
+      <a class="on" href="https://drkhairilidham.github.io/#projects" aria-current="page">Projects</a>
+      <a href="https://drkhairilidham.github.io/#hta">HTA work</a>
+      <a href="https://drkhairilidham.github.io/#publications">Publications</a>
+      <a href="https://drkhairilidham.github.io/#talks">Talks</a>
+      <a href="https://drkhairilidham.github.io/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <p class="crumb"><a href="https://drkhairilidham.github.io/#projects">← All projects</a></p>
+
+  <div class="intro">
+    <div>
+      <p class="kick">Malaysia · A caregiver burden model</p>
+      <h1>The work parents <em>give up</em></h1>
+      <p class="lede">An open model of the productivity and health that parents of autistic children lose while caring, built in Excel and reproduced line for line in Python and R.</p>
+      <div class="status"><span aria-hidden="true">⚑</span><span><b>Manuscript in preparation.</b> These files are shared for transparency and reproducibility. Results and methods will be described in full once the peer-reviewed paper is published, so please don't cite figures from this page yet.</span></div>
+    </div>
+    <img src="share-card.jpg" alt="Illustration: a grid of parent work-years, some shaded for presenteeism, absenteeism or leaving work" width="1200" height="630">
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What the model does</h2>
+    <p class="sub">A dynamic life-table model that follows the parents of children registered with autism in Malaysia from 2026 to 2055, compared with the same parents without caregiving.</p>
+    <ol class="steps">
+      <li><i>1</i><b>Children</b><span>Registered autistic children aged 0–18 are projected year by year from national population, births, survival and registration data.</span></li>
+      <li><i>2</i><b>Parents</b><span>Each child's mother and father are followed by age, with national employment rates and health-related quality of life.</span></li>
+      <li><i>3</i><b>What caring costs</b><span>Productivity lost through leaving work, absenteeism and presenteeism is counted in productivity-adjusted life years (PALYs); health lost in quality-adjusted life years (QALYs).</span></li>
+    </ol>
+    <p class="sub" style="margin:24px 0 0">Results are given at an upper and a lower bound for baseline productivity, with one-way, scenario and probabilistic (1,000-iteration) sensitivity analyses.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Model files</h2>
+    <p class="sub">The workbook is the model. The Python and R versions use the same equations and reproduce it.</p>
+    <div class="files">
+      <article class="file">
+        <span class="tag">Excel</span>
+        <h3>Workbook</h3>
+        <p>Every calculation as a live formula, from inputs and source data to annual and total results, with a sheet of model checks. Set <code>Inputs!C49</code> to 1 for the upper bound, 2 for the lower bound.</p>
+        <div class="links">
+          <a class="btn primary" href="excel/PALY_ASD_Caregivers_Malaysia_KI.xlsx" download>Download .xlsx</a>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tag">Python</span>
+        <h3>Reference engine</h3>
+        <p><code>engine.py</code> holds the model, <code>analyses.py</code> runs the sensitivity analyses, <code>build.py</code> writes the workbook and <code>verify.py</code> checks it against the Excel file.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/drkhairilidham/paly-autism-caregivers/tree/main/python">View code</a>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tag">R</span>
+        <h3>R implementation</h3>
+        <p>One script that reproduces both bounds and all analyses, checks itself against the workbook, and writes tables and figures.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/drkhairilidham/paly-autism-caregivers/tree/main/r">View code</a>
+        </div>
+      </article>
+    </div>
+    <div class="check"><b>Excel = Python = R</b><span>All three give the same results at both bounds, in the one-way, scenario and probabilistic analyses, to within rounding error (relative difference below 10<sup>−14</sup>).</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Data</h2>
+    <p class="sub">Published or openly available sources only.</p>
+    <ul class="data">
+      <li><b>Children registered with autism</b><span>Department of Social Welfare (JKM) registration statistics</span></li>
+      <li><b>Population and labour</b><span>Department of Statistics Malaysia: population estimates, live births, life tables, Labour Force Survey, labour productivity</span></li>
+      <li><b>Caregiver employment</b><span>Published Malaysian survey of caregivers of autistic children</span></li>
+      <li><b>Absenteeism and presenteeism</b><span>Published studies of working caregivers of children with chronic conditions (WPAI instruments)</span></li>
+      <li><b>Quality of life</b><span>Malaysian EQ-5D-5L population norms and a published caregiver utility estimate</span></li>
+      <li><b>Productivity norms</b><span>Published population norms for paid-work productivity by sex and age (lower bound)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Run it yourself</h2>
+    <div class="run">
+      <div>
+        <h3>Excel</h3>
+        <p>Open the workbook. Change any blue cell on the <b>Inputs</b> sheet and the results update. With the inputs as supplied, every row on the <b>Checks</b> sheet reads OK.</p>
+      </div>
+      <div>
+        <h3>Python 3.10+</h3>
+<pre>cd python
+pip install -r requirements.txt
+python analyses.py   <span class="c"># ~15 s</span>
+python verify.py</pre>
+      </div>
+      <div>
+        <h3>R 4.0+</h3>
+<pre>cd r
+<span class="c"># needs ggplot2 and scales</span>
+Rscript paly_asd_caregivers_malaysia_KI.R</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>More projects</h2>
+    <div class="more">
+      <a href="https://drkhairilidham.github.io/sabah-health-access/"><img src="https://drkhairilidham.github.io/assets/sabah.jpg" alt=""><span><b>Far from care in Sabah</b><span>Travel time to the nearest public clinic, and what one visit costs a household.</span></span></a>
+      <a href="https://drkhairilidham.github.io/klang-valley-health-access/"><img src="https://drkhairilidham.github.io/assets/klang-valley.jpg" alt=""><span><b>Clinics everywhere, care that costs</b><span>Public and private GP access across the Klang Valley, and where the squeeze lands.</span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Khairil Idham Ismail · Code MIT, text CC BY 4.0 · <a href="https://github.com/drkhairilidham/paly-autism-caregivers">Source on GitHub</a></span>
+    <span>Views here are my own and not those of the Ministry of Health Malaysia.</span>
+  </div>
+</footer>
+</body>
+</html>
