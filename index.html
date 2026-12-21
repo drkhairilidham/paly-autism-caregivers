@@ -78,7 +78,6 @@ section h2{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:600;margin-bottom:14
 .btn{font:600 .875rem/1 var(--sans);padding:11px 16px;border-radius:8px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
 .btn.primary{background:var(--ink);color:var(--white)}
 .btn:hover{background:var(--jade);border-color:var(--jade);color:var(--white)}
-.btn.off,.btn.off:hover{background:var(--paper);border:1.5px dashed var(--mist);color:var(--slate);cursor:default}
 
 .check{display:flex;gap:18px;align-items:center;background:var(--ink);color:#E8EEF0;border-radius:14px;padding:22px 26px;margin-top:28px;font:400 1rem/1.5 var(--sans)}
 .check b{color:#fff;font-size:1.6rem;font-weight:600;white-space:nowrap}
@@ -146,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <p class="kick">Malaysia · A caregiver burden model</p>
       <h1>The work parents <em>give up</em></h1>
       <p class="lede">An open model of the productivity and health that parents of autistic children lose while caring, built in Excel and reproduced line for line in Python and R.</p>
-      <div class="status"><span aria-hidden="true">⚑</span><span><b>Manuscript in preparation.</b> The model files will be released here, openly licensed, once the peer-reviewed paper is published.</span></div>
+      <div class="status"><span aria-hidden="true">⚑</span><span><b>Manuscript in preparation.</b> These files are shared for transparency and reproducibility. Results and methods will be described in full once the peer-reviewed paper is published, so please don't cite figures from this page yet.</span></div>
     </div>
     <img src="share-card.jpg" alt="Illustration: a grid of parent work-years, some shaded for presenteeism, absenteeism or leaving work" width="1200" height="630">
   </div>
@@ -168,14 +167,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section>
   <div class="wrap">
     <h2>Model files</h2>
-    <p class="sub">The workbook is the model. The Python and R versions use the same equations and reproduce it. All three are with the journal for peer review and will be released here when the paper is published.</p>
+    <p class="sub">The workbook is the model. The Python and R versions use the same equations and reproduce it.</p>
     <div class="files">
       <article class="file">
         <span class="tag">Excel</span>
         <h3>Workbook</h3>
         <p>Every calculation as a live formula, from inputs and source data to annual and total results, with a sheet of model checks. Set <code>Inputs!C49</code> to 1 for the upper bound, 2 for the lower bound.</p>
         <div class="links">
-          <span class="btn off" aria-disabled="true">Available on publication</span>
+          <a class="btn primary" href="excel/PALY_ASD_Caregivers_Malaysia_KI.xlsx" download>Download .xlsx</a>
         </div>
       </article>
       <article class="file">
@@ -183,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3>Reference engine</h3>
         <p><code>engine.py</code> holds the model, <code>analyses.py</code> runs the sensitivity analyses, <code>build.py</code> writes the workbook and <code>verify.py</code> checks it against the Excel file.</p>
         <div class="links">
-          <span class="btn off" aria-disabled="true">Available on publication</span>
+          <a class="btn" href="https://github.com/drkhairilidham/paly-autism-caregivers/tree/main/python">View code</a>
         </div>
       </article>
       <article class="file">
@@ -191,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3>R implementation</h3>
         <p>One script that reproduces both bounds and all analyses, checks itself against the workbook, and writes tables and figures.</p>
         <div class="links">
-          <span class="btn off" aria-disabled="true">Available on publication</span>
+          <a class="btn" href="https://github.com/drkhairilidham/paly-autism-caregivers/tree/main/r">View code</a>
         </div>
       </article>
     </div>
@@ -217,7 +216,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section>
   <div class="wrap">
     <h2>Run it yourself</h2>
-    <p class="sub">When the files are released: open the workbook in Excel, or run the Python engine (3.10+) or the R script (4.0+). Each checks itself against the workbook.</p>
+    <div class="run">
+      <div>
+        <h3>Excel</h3>
+        <p>Open the workbook. Change any blue cell on the <b>Inputs</b> sheet and the results update. With the inputs as supplied, every row on the <b>Checks</b> sheet reads OK.</p>
+      </div>
+      <div>
+        <h3>Python 3.10+</h3>
+<pre>cd python
+pip install -r requirements.txt
+python analyses.py   <span class="c"># ~15 s</span>
+python verify.py</pre>
+      </div>
+      <div>
+        <h3>R 4.0+</h3>
+<pre>cd r
+<span class="c"># needs ggplot2 and scales</span>
+Rscript paly_asd_caregivers_malaysia_KI.R</pre>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -234,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Khairil Idham Ismail · All rights reserved</span>
+    <span>&copy; 2026 Khairil Idham Ismail · Code MIT, text CC BY 4.0 · <a href="https://github.com/drkhairilidham/paly-autism-caregivers">Source on GitHub</a></span>
     <span>Views here are my own and not those of the Ministry of Health Malaysia.</span>
   </div>
 </footer>
